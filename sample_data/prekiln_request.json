@@ -1,0 +1,15 @@
+{
+  "text": "celadon satin",
+  "at": 20000,
+  "context": {
+    "fit": "oxidation",
+    "range": [
+      1200,
+      1220
+    ],
+    "clay": "smooth-stoneware",
+    "finish": "satin",
+    "zone": "shared-kiln"
+  },
+  "limit": 4
+}

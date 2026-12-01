@@ -1,0 +1,326 @@
+{
+  "actor": "kiln-desk",
+  "roles": [
+    "workshop"
+  ],
+  "clock": 20000,
+  "effective": 10000,
+  "request": {
+    "text": "celadon satin",
+    "context": {
+      "fit": "oxidation",
+      "range": [
+        1200,
+        1220
+      ],
+      "clay": "smooth-stoneware",
+      "finish": "satin",
+      "zone": "shared-kiln"
+    },
+    "limit": 4
+  },
+  "initial": {
+    "records": [
+      {
+        "id": "pk-claim-primary",
+        "label": "Celadon satin primary",
+        "group": "green",
+        "text": "Celadon satin glaze primary lot",
+        "tags": [
+          "celadon",
+          "satin"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "profiles": [
+            "oxidation"
+          ],
+          "range": [
+            1180,
+            1240
+          ],
+          "tile_ref": "T-PRIMARY",
+          "lot": "LOT-P1",
+          "clay_bodies": [
+            "smooth-stoneware"
+          ],
+          "finish": "satin",
+          "trial_at": 19200,
+          "quality": 0.91,
+          "checks": 12,
+          "credentials": [
+            "CRED-PRIMARY-01"
+          ],
+          "zone": "shared-kiln",
+          "distance": 2
+        }
+      },
+      {
+        "id": "pk-claim-backup",
+        "label": "Celadon satin backup",
+        "group": "green",
+        "text": "Celadon satin glaze backup lot",
+        "tags": [
+          "celadon",
+          "satin"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "profiles": [
+            "oxidation"
+          ],
+          "range": [
+            1185,
+            1235
+          ],
+          "tile_ref": "T-BACKUP",
+          "lot": "LOT-B2",
+          "clay_bodies": [
+            "smooth-stoneware"
+          ],
+          "finish": "satin",
+          "trial_at": 18800,
+          "quality": 0.8,
+          "checks": 6,
+          "credential_ref": "CERT-BACKUP-02",
+          "zone": "shared-kiln",
+          "distance": 6
+        }
+      },
+      {
+        "id": "pk-exp-bodychange",
+        "label": "Celadon satin experiment body swap",
+        "group": "green",
+        "text": "Celadon satin experiment",
+        "tags": [
+          "celadon",
+          "satin"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "experimental": true,
+          "kind": "experiment",
+          "profiles": [
+            "oxidation"
+          ],
+          "range": [
+            1130,
+            1290
+          ],
+          "tile_ref": "T-EXP-BODY",
+          "lot": "FX-BODY-1",
+          "clay_bodies": [
+            "paper-clay"
+          ],
+          "finish": "satin",
+          "trial_at": 19600,
+          "zone": "shared-kiln",
+          "distance": 18
+        }
+      },
+      {
+        "id": "pk-exp-refire",
+        "label": "Celadon satin experiment overdue chip",
+        "group": "green",
+        "text": "Celadon satin experiment re-fire",
+        "tags": [
+          "celadon",
+          "satin"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "experimental": true,
+          "profiles": [
+            "oxidation"
+          ],
+          "range": [
+            1150,
+            1260
+          ],
+          "tile_ref": "T-EXP-OLD",
+          "lot": "FX-OLD-2",
+          "clay_bodies": [
+            "smooth-stoneware"
+          ],
+          "finish": "satin",
+          "trial_at": 14000,
+          "quality": 0.6,
+          "checks": 3,
+          "zone": "shared-kiln",
+          "distance": 12
+        }
+      },
+      {
+        "id": "pk-exp-noarchive",
+        "label": "Celadon experiment without sample card",
+        "group": "green",
+        "text": "Celadon experiment archive missing",
+        "tags": [
+          "celadon"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "experimental": true,
+          "profiles": [
+            "oxidation"
+          ],
+          "range": [
+            1100,
+            1300
+          ],
+          "clay_bodies": [
+            "smooth-stoneware"
+          ],
+          "finish": "satin",
+          "zone": "shared-kiln"
+        }
+      },
+      {
+        "id": "pk-clay-mismatch",
+        "label": "Celadon satin on earthenware",
+        "group": "green",
+        "text": "Celadon satin earthenware body",
+        "tags": [
+          "celadon",
+          "satin"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "profiles": [
+            "oxidation"
+          ],
+          "range": [
+            1180,
+            1240
+          ],
+          "tile_ref": "T-CLAY-BAD",
+          "lot": "LOT-C1",
+          "clay_bodies": [
+            "earthenware"
+          ],
+          "finish": "satin",
+          "trial_at": 19000,
+          "quality": 0.8,
+          "checks": 8,
+          "credentials": [
+            "CRED-C1"
+          ],
+          "zone": "shared-kiln",
+          "distance": 9
+        }
+      },
+      {
+        "id": "pk-finish-mismatch",
+        "label": "Celadon gloss glaze",
+        "group": "green",
+        "text": "Celadon gloss glaze surface",
+        "tags": [
+          "celadon",
+          "gloss"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "profiles": [
+            "oxidation"
+          ],
+          "range": [
+            1190,
+            1230
+          ],
+          "tile_ref": "T-FIN-BAD",
+          "lot": "LOT-F1",
+          "clay_bodies": [
+            "smooth-stoneware"
+          ],
+          "finish": "gloss",
+          "trial_at": 19100,
+          "quality": 0.85,
+          "checks": 5,
+          "credential_ref": "CERT-F1",
+          "zone": "shared-kiln",
+          "distance": 7
+        }
+      },
+      {
+        "id": "pk-atmos-mismatch",
+        "label": "Celadon reduction blue",
+        "group": "blue",
+        "text": "Celadon reduction atmosphere",
+        "tags": [
+          "celadon"
+        ],
+        "roles": [],
+        "begin": 10000,
+        "until": 40000,
+        "updated": 10000,
+        "meta": {
+          "profiles": [
+            "reduction"
+          ],
+          "range": [
+            1150,
+            1230
+          ],
+          "tile_ref": "T-ATM-BAD",
+          "lot": "LOT-A1",
+          "clay_bodies": [
+            "smooth-stoneware"
+          ],
+          "finish": "satin",
+          "trial_at": 19050,
+          "quality": 0.7,
+          "checks": 4,
+          "credentials": [
+            "CRED-A1"
+          ],
+          "zone": "shared-kiln",
+          "distance": 11
+        }
+      }
+    ],
+    "rules": [],
+    "signals": [],
+    "campaigns": [],
+    "exposures": [],
+    "config": {
+      "retrieval": {
+        "budget": 40,
+        "per_channel": 20,
+        "fusion_rank": 12
+      },
+      "ranking": {
+        "minimum_score": 0,
+        "fresh_seconds": 86400,
+        "group_cap": 2
+      },
+      "pre_kiln": {
+        "slot_capacity": 3,
+        "claim_quota": 2,
+        "reserve_quota": 1,
+        "max_trial_age": 5000,
+        "credential_policy": "evidence"
+      }
+    }
+  }
+}

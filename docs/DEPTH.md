@@ -10,6 +10,7 @@
 | M4 | firing_match | 过滤不符合执行约束的记录 | `src/glazebench/firing_match/restrictions.py` | `tests/test_firing_match.py` |
 | M5 | glaze_order | 择优与明确降级 | `src/glazebench/glaze_order/ordering.py` | `tests/test_glaze_order.py` |
 | M6 | tile_trial | 产出操作回执并汇总 | `src/glazebench/tile_trial/outcome.py` | `tests/test_tile_trial.py` |
+| M7 | pre_kiln | 开窑前替釉建议清单与格位分配、补试路由 | `src/glazebench/pre_kiln/service.py` | `tests/test_pre_kiln.py` |
 
 ## 退化边界
 
@@ -23,5 +24,10 @@
 | TRAP-23 | 临时限制结束时刻 | 相邻窗口被重复禁用 | 使用半开窗口 | `src/glazebench/firing_match/contracts.py` | `tests/test_firing_match.py::TestGate::test_half_open_control_window` |
 | TRAP-19 | 全局和单记录限制同时命中 | 规则顺序改变处理结果 | 统一按阶段过滤并对结果归因 | `src/glazebench/firing_match/service.py` | `tests/test_firing_match.py::TestGate::test_overlapping_rules_are_order_independent` |
 | TRAP-53 | 长短和空查询混合批请求 | 候选统计相互影响 | 独立计算候选和排序证据 | `src/glazebench/tile_trial/service.py` | `tests/test_tile_trial.py::TestWorkflow::test_online_and_separate_batch_agree` |
+| PK-1 | 实验釉占满当班格位 | 有合格匹配的单子被误退回人工 | claim 格位先于 reserve 落座并受配额保护；清单状态只由合格 claim 决定 | `src/glazebench/pre_kiln/allocation.py` | `tests/test_pre_kiln.py::TestAllocationInvariant::test_experiments_cannot_fill_slots_ahead_of_qualified_claim` |
+| PK-2 | 召回预算截断候选 | 截断后只看到实验釉 | 规划层追踪预算前完整融合池并上报 `truncated`，分配仍保护合格 claim | `src/glazebench/pigment_channels/service.py`、`src/glazebench/pre_kiln/service.py` | `tests/test_pre_kiln.py::TestTruncationAtEngineEntry::test_small_recall_budget_does_not_force_manual_with_qualified_match` |
+| PK-3 | 胎土/釉面/气氛不符、试片过期、缺凭据 | 不合格釉被领走 | 逐项硬复核并归因，claim  lane 只收全部通过者 | `src/glazebench/pre_kiln/eligibility.py` | `tests/test_pre_kiln.py::TestShiftListOnDedicatedFixture` |
+| PK-4 | 需换胎的试片被派去原胎补烧 | 补烧胎土错误、浪费一窑 | 路由到目标胎新制试片，显式禁止复用原试片/原胎 | `src/glazebench/pre_kiln/eligibility.py` | `tests/test_pre_kiln.py::TestShiftListOnDedicatedFixture::test_body_change_tile_is_never_rerouted_to_original_body` |
+| PK-5 | 缺样片档案的实验釉 | 无卡可核却派补烧 | 进入 `pending_archive`，`assignable=false`，留待补档 | `src/glazebench/pre_kiln/eligibility.py` | `tests/test_pre_kiln.py::TestShiftListOnDedicatedFixture::test_missing_sample_archive_waits_for_archiving` |
 
 运营员可使用 inspect 查看切换前后的诊断。人工处理、禁售和权限缺失由服务使用同一套查询链路产生。

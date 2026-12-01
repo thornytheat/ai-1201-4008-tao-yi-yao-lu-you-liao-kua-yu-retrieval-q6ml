@@ -24,13 +24,14 @@ def human_demo(sample):
         runtime = FiringDesk(Path(scratch)/'demonstration.sqlite', lambda:sample['clock'])
         startup = runtime.seed(sample)
         normal = runtime.decide(sample['request'], actor)
+        pre_kiln = runtime.pre_kiln_list(sample['request'], actor)
         preflight = runtime.diagnostics(sample['request'], actor)
         update = runtime.publish(sample['incident'])
         degraded = runtime.decide(sample['request'],actor)
         restored = runtime.rollback({'expected_cursor':update['cursor'], 'effective':sample['clock'],
                                      'generation':startup['generation']})
         resumed = runtime.decide(sample['request'],actor)
-        return {'normal':normal,'diagnostics':preflight,'update':update,'degraded':degraded,
+        return {'normal':normal,'pre_kiln':pre_kiln,'diagnostics':preflight,'update':update,'degraded':degraded,
                 'restored':restored,'resumed':resumed}
 
 
@@ -42,7 +43,7 @@ def options():
     action = cli.add_subparsers(dest='command',required=True)
     for command in ('seed','demo'):
         action.add_parser(command).add_argument('--sample',default=SAMPLE)
-    for command in ('substitute','inspect','batch','publish','rollback'):
+    for command in ('substitute','inspect','batch','publish','rollback','prekiln','pre-kiln'):
         action.add_parser(command).add_argument('input',help='JSON file or - for standard input')
     action.add_parser('versions')
     return cli
@@ -60,7 +61,9 @@ def execute(args):
     body = read(args.input)
     paths = {'substitute':lambda:engine.decide(body,actor),'inspect':lambda:engine.diagnostics(body,actor),
              'batch':lambda:engine.batch(body,actor),'publish':lambda:engine.publish(body),
-             'rollback':lambda:engine.rollback(body)}
+             'rollback':lambda:engine.rollback(body),
+             'prekiln':lambda:engine.pre_kiln_list(body,actor),
+             'pre-kiln':lambda:engine.pre_kiln_list(body,actor)}
     return paths[args.command]()
 
 

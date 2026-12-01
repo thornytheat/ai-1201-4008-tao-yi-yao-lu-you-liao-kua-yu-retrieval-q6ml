@@ -3,7 +3,14 @@ from .contracts import ordered
 from .ranking_signals import search
 
 
-def retrieve(query, source, allowed, frame):
+def recall_trace(query, source, allowed, frame):
+    """Run the fusion ranking and report the budget cut.
+
+    Returns the budgeted ``offers`` used by the online decision together with
+    the full ordered ``pool`` (before the recall capacity slice) and explicit
+    ``truncated`` evidence so planning layers can distinguish a capacity cut
+    from an empty recall.
+    """
     if source.recipe_revision != frame.recipe_revision:
         raise InputError('retrieval received a different release')
     visible = ApprovedRecipes(source.recipe_revision, tuple(allowed), source.kiln_facts, source.trial_notices)
@@ -13,7 +20,14 @@ def retrieve(query, source, allowed, frame):
     result = search(query, visible, section)
     wire_counts(result)
     budget = integer(section.get('budget', 40), 'recall budget', 1, 150)
-    return tuple(ordered(result)[:budget])
+    pool = tuple(ordered(result))
+    return {'offers': pool[:budget], 'pool': pool, 'budget': budget,
+            'total': len(pool), 'returned': min(len(pool), budget),
+            'truncated': len(pool) > budget}
+
+
+def retrieve(query, source, allowed, frame):
+    return recall_trace(query, source, allowed, frame)['offers']
 
 
 def explain(offers):

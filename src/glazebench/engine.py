@@ -10,6 +10,7 @@ from .pigment_channels import service as recall
 from .firing_match import service as gate
 from .glaze_order import service as order
 from .tile_trial import service as dispatch
+from .pre_kiln import service as prekiln
 
 
 class FiringDesk:
@@ -67,10 +68,25 @@ class FiringDesk:
         overview = recall.compare_recall(query,offers)
         overview['index_digest'] = recall.index_identity(entry,admitted)
         payload, next_anchor = dispatch.finalize(query,choice,entry,frame,overview,denials)
+        # The pre-kiln shift list rides on the existing retrieval entry so the
+        # same funnel produces both the single decision receipt and the grid.
+        payload = dict(payload)
+        payload['pre_kiln'] = prekiln.build_pre_kiln_list(
+            query, frame, entry, admitted, denials, offers)
         request_id = dispatch.receipt_identity(raw,query,entry.recipe_revision)
         receipt = dispatch.seal_receipt(payload,request_id)
         next_turn = (query.session,query.turn,visibility,next_anchor) if query.session else None
         return self.store.record(actor.key,request_id,entry.recipe_revision,receipt,next_turn)
+
+    def pre_kiln_list(self, raw, actor):
+        """Build the 开窑前替釉建议清单 from the existing retrieval funnel."""
+        query, frame, entry, admitted, denials, offers, _visibility = self._read(raw, actor)
+        return prekiln.build_pre_kiln_list(query, frame, entry, admitted, denials, offers)
+
+    # Short aliases for the same shift-list entry point.
+    prekiln = pre_kiln_list
+    shift_list = pre_kiln_list
+    pre_kiln = pre_kiln_list
 
     def batch(self, body, actor):
         submitted = rows(body, 'queries', 30)
